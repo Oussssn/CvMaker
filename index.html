@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ATS Uyumlu CV Oluşturucu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="app-header">
+        <div>
+          <h1>ATS Uyumlu CV Oluşturucu</h1>
+          <p>Metnini gir, ATS dostu CV oluştur ve PDF olarak kaydet.</p>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+          <button id="import-btn" class="secondary-btn" type="button">
+            İçe Aktar
+          </button>
+          <input type="file" id="import-file" accept=".json" style="display: none;" />
+          <button id="save-btn" class="secondary-btn" type="button">
+            Dosyaya Kaydet
+          </button>
+          <button id="print-btn" class="primary-btn" type="button">
+            PDF olarak kaydet
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel-form">
+          <h2>Bilgilerini Gir</h2>
+          <form id="cv-form">
+            <div class="field-group">
+              <label for="ui-language">CV Dili / CV Language</label>
+              <select id="ui-language" name="ui-language">
+                <option value="tr">Türkçe</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="name">Ad Soyad</label>
+              <input id="name" name="name" type="text" placeholder="Adın Soyadın" />
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="title">Pozisyon / Başlık</label>
+                <input
+                  id="title"
+                  name="title"
+                  type="text"
+                  placeholder="Örn: Junior Cybersecurity Specialist"
+                />
+              </div>
+              <div class="field-group">
+                <label for="location">Şehir / Ülke</label>
+                <input
+                  id="location"
+                  name="location"
+                  type="text"
+                  placeholder="İstanbul, Türkiye"
+                />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="email">E-posta</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="ornek@mail.com"
+                />
+              </div>
+              <div class="field-group">
+                <label for="phone">Telefon</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="+90 5xx xxx xx xx"
+                />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="github">GitHub</label>
+                <input
+                  id="github"
+                  name="github"
+                  type="url"
+                  placeholder="https://github.com/kullanici"
+                />
+              </div>
+              <div class="field-group">
+                <label for="linkedin">LinkedIn</label>
+                <input
+                  id="linkedin"
+                  name="linkedin"
+                  type="url"
+                  placeholder="https://www.linkedin.com/in/kullanici"
+                />
+              </div>
+              <div class="field-group">
+                <label for="portfolio">Portfolio</label>
+                <input
+                  id="portfolio"
+                  name="portfolio"
+                  type="url"
+                  placeholder="https://portfolio.site"
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="summary">Profesyonel Özet</label>
+              <textarea
+                id="summary"
+                name="summary"
+                rows="4"
+                placeholder="Kısa, odaklı bir özet yaz. Örn: Siber güvenlik alanında kendini geliştiren, Linux, ağ güvenliği ve zafiyet analizi konularına odaklanan giriş seviye bir uzman..."
+              ></textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="languages">Diller</label>
+              <textarea
+                id="languages"
+                name="languages"
+                rows="3"
+                placeholder="Her satıra bir dil ve seviye yaz. Örn:&#10;Türkçe (Ana dil)&#10;İngilizce (C1)&#10;Almanca (B1)"
+              ></textarea>
+            </div>
+
+            <div class="field-group">
+              <label>Öne Çıkan Beceriler</label>
+              <div id="skills-container" class="skills-container">
+                <!-- JS ile doldurulacak -->
+              </div>
+              <button id="add-skill-category-btn" class="secondary-btn" type="button">
+                + Yeni Ana Başlık Ekle
+              </button>
+            </div>
+
+            <div class="field-group">
+              <label>Deneyim</label>
+              <div id="experience-container" class="experience-container">
+                <!-- JS ile doldurulacak -->
+              </div>
+              <button id="add-experience-btn" class="secondary-btn" type="button">
+                + Yeni Deneyim Ekle
+              </button>
+            </div>
+
+            <div class="field-group">
+              <label>Eğitim</label>
+              <div id="education-container" class="education-container">
+                <!-- JS ile doldurulacak -->
+              </div>
+              <button id="add-education-btn" class="secondary-btn" type="button">
+                + Yeni Eğitim Ekle
+              </button>
+            </div>
+
+            <div class="field-group">
+              <label>Projeler</label>
+              <div id="projects-container" class="projects-container">
+                <!-- JS ile doldurulacak -->
+              </div>
+              <button id="add-project-btn" class="secondary-btn" type="button">
+                + Yeni Proje Ekle
+              </button>
+            </div>
+
+            <div class="field-group">
+              <label for="cert-input">
+                Sertifikalar & Kurslar Metni
+                <span class="hint">
+                  (Aşağıdaki örnek gibi metni buraya yapıştır. Uygulama otomatik
+                  olarak ATS dostu hale getirir.)
+                </span>
+              </label>
+              <textarea
+                id="cert-input"
+                name="cert-input"
+                rows="14"
+              ></textarea>
+              <button
+                id="fill-example-btn"
+                class="secondary-btn"
+                type="button"
+              >
+                Örnek verilerle doldur (senin metnin)
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel-preview">
+          <h2>CV Önizlemesi (ATS Uyumlu)</h2>
+          <div id="section-order-controls" class="section-order-controls">
+            <span class="section-order-label">Bölüm sırası:</span>
+            <div id="section-order-list" class="section-order-list">
+              <!-- JS ile doldurulacak -->
+            </div>
+          </div>
+          <div id="cv-preview" class="cv">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
+
