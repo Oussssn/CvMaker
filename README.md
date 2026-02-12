@@ -32,8 +32,6 @@ Basit ve form tabanlı bir CV (özgeçmiş) oluşturucudur. Tek sayfalık ara y�
 - İyileştirme önerileri için bu projeyi fork’la, geliştirme yap ve `main` üzerine PR gönder.
 - Yeni bileşen eklerken mevcut `app.js` içindeki render döngülerini göz önünde bulundur; kullanıcı verilerini kaybetmemek için girişleri `renderCv` fonksiyonuyla senkronize et.
 
-## Lisans
-Lisans bilgisi belirtilmemiş; istediğin lisansı ekleyip bu bölümü güncelleyebilirsin.
 
 ## İletişim
 Projede takıldığın bir yer olursa [https://github.com/Oussssn](https://github.com/Oussssn) üzerinden iletişime geçebilirsin.
